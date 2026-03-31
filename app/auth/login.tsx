@@ -1,9 +1,11 @@
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function LoginScreen() {
+  const router = useRouter();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -11,10 +13,30 @@ export default function LoginScreen() {
   const [fullName, setFullName] = useState('');
 
   const handleSubmit = () => {
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Erreur', 'Veuillez renseigner votre email et mot de passe.');
+      return;
+    }
+
     if (isLogin) {
-      console.log('Login:', { email, password });
+      // Here you can add real auth backend call
+      Alert.alert('Connexion réussie', `Bienvenue ${email}!`);
+      router.replace('/home/candidatures');
+
     } else {
-      console.log('Register:', { fullName, email, password, confirmPassword });
+      if (!fullName.trim()) {
+        Alert.alert('Erreur', 'Veuillez renseigner votre nom complet.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        Alert.alert('Erreur', 'Les mots de passe ne correspondent pas.');
+        return;
+      }
+      // Here you can add real register backend call
+      Alert.alert('Inscription réussie', `Compte créé pour ${fullName}.`);
+      setIsLogin(true);
+      setPassword('');
+      setConfirmPassword('');
     }
   };
 
